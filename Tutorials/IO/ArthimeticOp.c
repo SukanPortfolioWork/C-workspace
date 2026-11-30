@@ -9,7 +9,6 @@ int main(void)
     double div = x / y;
     double sub = x - y;
 
-
     int mod = xi % yi;
     
     printf("multiplication: %f\n",mult);
