@@ -13,7 +13,7 @@ int main(void){
     scanf("%d", &b);
 
     char select []= " MULT, ADD, DIV, SUB ";
-    char choice[] ="";
+    char choice[];
     printf("Choose from the following: \n MULT, ADD, DIV, SUB \n");
     
 

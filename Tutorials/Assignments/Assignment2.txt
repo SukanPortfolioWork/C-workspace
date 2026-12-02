@@ -1,0 +1,210 @@
+
+// 3D vector structure definition
+typedef struct {
+	double x;    // The vector's X coordinate  
+	double y;    // The vector's Y coordinate   
+	double z;    // The vector's Z coordinate 
+} Vec3d; 
+
+// Vector math function prototypes. Do not change these prototypes.
+
+// Initialize all coordinate values of a 3D vector.
+void vec3dSet(Vec3d* vec, double x, double y, double z); 
+
+// Print a vector - just print the x, y, and z coordinates.
+// Example output: (2.35, 7.9, -11)
+void vec3dPrint(const Vec3d* vec);
+
+// Add two vectors: dest = src1 + src2   
+void vec3dAdd(const Vec3d* src1, const Vec3d* src2, Vec3d* dest); 
+
+// Multiply a vector by a scalar: dest = a*src
+void vec3dScalarMul(const Vec3d* src, double a, Vec3d* dest);
+                
+// Calculate dot product of two vectors: dest = src1 • src2
+// Note the result is a scalar (single number), not a vector.   
+void vec3dDot(const Vec3d* src1, const Vec3d* src2, double* dest); 
+
+/********* Do not make any changes above this line **********/
+
+// A 3D vector can also represent a point with x, y, z coordinates.
+// ***Add a typedef here that makes Point an alias for Vec3d.
+typedef Vec3d  Point; 
+
+
+// ***Add a structure definition here for a Line which consists of two Point structures.
+typedef struct {
+	Point start;    
+	Point end;    
+} Line; 
+
+// The first Point is the start, and the second Point is the end of the line.
+// Note: Do not use pointers (Point*) in this structure.
+
+/********* Do not make any changes below this line **********/
+
+// Initialize the points of a line.
+void lineSet(Line* line, const Point* start, const Point* end); 
+
+// Print a line. Example output:
+// (3.3, -7.9, 11) - (0, -9, 1.2)
+void linePrint(const Line* line); 
+
+// Calculate and return the length of a line.
+double lineLength(const Line* line);  
+
+
+
+//Vector Math 
+#include <stdlib.h>
+#include <stdio.h>
+#include <math.h>
+#include "vector_math.h"
+
+void vec3dSet(Vec3d* vec, double x, double y, double z){ // Function to initialize all coordinate values of a 3D vector.
+	
+	// assignin the xyz values to the struct ponter
+	// hold mem loc/addy of vec1 
+	vec->x = x;
+	vec->y = y;
+	vec->z = z;
+
+	
+}
+
+void vec3dAdd(const Vec3d* src1, const Vec3d* src2, Vec3d* dest){ // vec3dAdd : adds two vectors to get: dest = src1 + src2  
+	//  To add two vectors, add the x coordinates together and 
+	//  store the result in the destination vector’s x coordinate. 
+	//  Repeat for the y and z coordinates. struct pointer to access dest or vec3 
+	dest->x = src1->x + src2->x;
+	dest->y = src1->y + src2->y;
+	dest->z = src1->z + src2->z;	
+}
+
+void vec3dScalarMul(const Vec3d* src, double a, Vec3d* dest){ //  vec3dScalarMul to Multiply a vector by a scalar: dest = a*src
+	dest->x = (src->x) * (a);
+	dest->y = (src->y) * (a);
+	dest->z = (src->z) * (a);
+}               
+
+void vec3dDot(const Vec3d* src1, const Vec3d* src2, double* dest){ //  vec3dDot to Calculate the dot product of two vectors: dest = src1 • src2
+	//  g) Calculate and print the dot product of the first and second vectors using the appropriate functions.	
+	// i kept getting confused with using ((src1->x) * (src2->y))+.... it was a bit clunky so i assigned variables x1 x2..etc to fit the eqn easily. 
+	double x1 = src1->x;
+	double x2 = src2->x;
+	
+	double y1 = src1->y; 
+	double y2 = src2->y;
+	
+	double z1 = src1->z;
+	double z2 = src2->z;
+	
+	// dot product eqution = x1 * x2 + y1 * y2 + z1 * z2. 
+	*dest = ((x1 * x2)) + ((y1 * y2 ))+ ((z1 * z2));	
+}
+
+void vec3dPrint(const Vec3d* vec){ // vec3dPrint a vector - just print the x, y, and z coordinates.
+	// When printing a vector I recommend you use %g, 'and not' %f. I followed this.
+	printf("( %g, %g, %g ) \n", vec->x, vec->y, vec->z );
+}
+
+void lineSet(Line* line, const Point* start, const Point* end){  //  lineSet void function .
+	// the start point is the vector 1
+	line->start = *start;
+	// the end point is the vector 4
+	line->end = *end;
+}
+
+void linePrint(const Line* line){ // linePrint void function .
+	// i) Use the first and fourth vector to set 
+	// the starting and ending points of the line by calling the lineSet function.
+	// (3.3, -7.9, 11) - (0, -9, 1.2) being utilized.
+	printf("( %g, %g, %g ) - ( %g, %g, %g ) \n" , line->start.x, line->start.y, line->start.z , line->end.x, line->end.y, line->end.z  );
+
+}
+
+double lineLength(const Line* line){  // lineLength double function
+	//start points of line
+	double strtX = line->start.x;
+	double strtY = line->start.y;
+	double strtZ = line->start.z;
+	//end points of line
+	double endX = line->end.x;
+	double endY = line->end.y;
+	double endZ = line->end.z;
+	// The equation for finding the distances d between  
+	// two vectors =>	d= sqrt( ((x2−x1)^2) +((y2−y1)^2) + ((z2−z1)^2) ).
+	double lengthOfLine =sqrt( ((pow((endX-strtX), 2)) + (pow((endY-strtY), 2)) + (pow((endZ-strtZ), 2))) );
+	return lengthOfLine;
+} 
+
+int main(int argc, char** argv){
+	//  A) Created four Vec3d variables without memory allocating i.e malloc. 
+	Vec3d vec1; 
+	// Vec3dSet fcn is called to take in the parameters( address of struct vec1, double x= 2,y=10,z=1)
+	vec3dSet(&vec1, -2,  10,  1);//	B) Set the first vector to (-2, 10, 1) .
+	
+	Vec3d vec2; 
+	vec3dSet(&vec2 , 3.7, -6, 0.2);//C) Set the second vector to (3.7, -6, 0.2) 
+	// Vector 3 & Vector 4 	and assigned it to 0 .
+	Vec3d vec3; 
+	vec3dSet(&vec3 , 0, 0, 0);
+	Vec3d vec4;
+	vec3dSet(&vec4 , 0, 0, 0);
+	
+	//D) Add the first vector to the second vector, using the vec3dAdd function.
+	vec3dAdd(&vec1, &vec2, &vec3);// Call function to add 1 & 2 vectors to get vector 3.
+
+	double scalarUnit = 0.4; 
+	double * ptrScale = &scalarUnit; //e) Multiply the third vector by the scalar 0.4 using the vec3dScalarMul function .
+	vec3dScalarMul(&vec3,scalarUnit,&vec4);
+	
+	printf( "Vector1 : "); //f.1) Print Vector 1 using the vec3dPrint function.
+	vec3dPrint(&vec1);
+	
+	printf( "Vector2 : "); //f.2) Print Vector 1 using the vec3dPrint function.
+	vec3dPrint(&vec2);
+	
+	printf( "Vector3 : "); //f.3) Print Vector 1 using the vec3dPrint function.
+	vec3dPrint(&vec3);
+	
+	printf( "Vector4 : "); //f.4) Print Vector 1 using the vec3dPrint function.
+	vec3dPrint(&vec4);
+	
+	double dotProduct;// g) Calculate and print the dot product of the first and second vectors using the appropriate functions.
+	vec3dDot(&vec1, &vec2, &dotProduct);
+	printf("The dot product is %g \n", dotProduct );
+	
+	// line part
+	Line line1; //h) Create a Line (don’t use malloc). 
+	
+	lineSet(&line1 , &vec1 , &vec4); //	i) Use the first and fourth vector to set the starting and ending points of the line by calling the lineSet function.
+	printf("Line Start-End :");
+	
+	linePrint(&line1); //j) Print the line using the appropriate function, and print the line’s length.
+	printf("line Length is %g \n" , lineLength(&line1) );
+	
+	//	k) Dynamic memory allocation: Create two Vec3d variables that are allocated dynamically using malloc. 
+	//	Hint: The data type should be “pointer to Vec3d”.
+	//malloc memory allocation with the sizeof the 3d vecd
+	Vec3d* ptr1VecMalc = malloc(sizeof(Vec3d));
+	Vec3d* ptr2VecMalc = malloc(sizeof(Vec3d));
+	
+	//	l) Assign the value of the first vector created above [steps a, b] to the first new malloc’d vector. 
+	//  Must be done using one statement. Use the assignment operator ‘=’ or the vec3dSet function.
+	*ptr1VecMalc = vec1;
+	*ptrScale = -1.85;
+	
+	//	m) Multiply the first malloc’d vector by the scalar -1.85 and store the result 
+	//  in the second malloc’d vector using vec3dScalarMul.	
+	vec3dScalarMul(ptr1VecMalc, scalarUnit, ptr2VecMalc);  
+	
+	//	n) Print both malloc’d vectors using vec3dPrint.
+	printf( "Malloc pointer Vector 1 set to Vec 1: "); 
+	vec3dPrint(ptr1VecMalc);
+	
+	printf( "Malloc pointer Vector 2: "); 
+	vec3dPrint(ptr2VecMalc);
+	
+}
+
