@@ -1,0 +1,176 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+void forwardPrint;
+void reversePrint;
+void size;
+void lookup;
+void add;
+void delete;
+
+//Tranverse in both directions
+
+
+
+////////////////////////////////////////////////////STRUCT for Linked list node type definition////////////////////////////////////////////////////////
+typedef struct node { // struct
+	char numberName[];
+	int number; // The data in this node
+	struct node* prev;
+	struct node* next; // Pointer to the next node
+} Node;
+///////////////////////////////////////////////////STRUCT for node type definition////////////////////////////////////////////////////////
+
+static Node* head = NULL;    // pointer to the first node is the head 
+
+static Node* tail = NULL;	// pointer to the node is the tail 
+
+Node* lookUp(int value);   //proto
+
+Node* createNode(int num); //proto
+
+void addNode(int num);
+void appendNode(int num);
+void insertNode(Node* loc, int num) ;
+void printList(Node* nd, bool forward) ; //proto
+void deleteNode(Node* nd) ;
+
+int main(int argc, char** argv) {
+	
+	const int size = 5;
+	//Input numbers and add them at the head of the list
+	printf("Please enter %d integer: ", size);
+
+	for (int i = 0; i < size ; i++){
+		
+		int userNum = 0;              
+		scanf("%d",&userNum);
+		
+		appendNode(userNum); // create the node and added it to the  doubly linkedlist
+
+	}	
+	
+	insertNode(head, 42);
+ 	printList(head, true/*forward*/);
+ 	
+ 	printList(tail, false/*reverse*/);
+ 
+ 	deleteNode(head);
+ 	
+ 	deleteNode(tail);
+}
+
+/// Node creation
+Node* createNode(int num) {
+	
+	Node* nd = malloc(sizeof(Node)); 
+	
+	// malloc doesnt initialize or clear the memory values it give so we have to clear it out by setting the nd values to NULL
+	
+	nd->number = num; // Put the value in the node
+	
+	nd->next = NULL; // Next pointer is null for now
+	
+	nd->prev = NULL; // Prev pointer is null for now
+	
+	return nd; // Return a pointer to the new node
+}
+
+void addNode(int num){
+	Node* nd = createNode(num); // Allocate new node 'nd'
+	
+	if (tail == NULL) { // If list is empty
+		tail = nd; // New node is the tail (and head)
+	} 	
+	else {
+		head->prev = nd; // Old head node points back at new one
+		nd->next = head; // New node points at old head
+	}
+	head = nd; // New node becomes the new head
+}
+
+void appendNode(int num){
+	Node* nd = createNode(num); // Allocate new node 'nd'
+	if (head == NULL) { // If list is empty
+		head = nd; // New node is the head (and tail)
+	} 
+	else {
+		tail->next = nd; // Make old tail node point at new one
+		nd->prev = tail; // Make new node point back at old tail
+	}
+	tail = nd; // New node becomes the new tail
+}
+ 
+ 
+ // insert node 
+void insertNode(Node* loc, int num) {
+	Node* nd = createNode(num); // Allocate new node 'nd'
+	
+	if (loc->next != NULL) 
+	{
+		loc->next->prev = nd; // Node after loc points back to nd
+	}
+	nd->next = loc->next; // New node points to node after loc
+	loc->next = nd; // loc now points to the new node
+	nd->prev = loc; // New node points back to loc
+		
+	if (loc == tail) 
+	{ // If at end, new node becomes new tail
+		tail = nd;
+	}
+}
+
+void printList(Node* nd, bool forward) {
+// Loop as long as there are more nodes
+	Node* temp = nd;
+	while (temp != NULL) {
+		printf("%d\n", temp->number);
+		if (forward){
+			temp = temp->next; // Go to the next node
+		}
+		else{
+			temp = temp->prev; // Go to the previous node
+		}		
+	}
+}
+
+void deleteNode(Node* nd) {
+	if (nd == head) { // Deleting head node?
+		head = nd->next;
+	}
+	if (nd == tail) { // Deleting tail node?
+		tail = nd->prev;
+	}
+	if (nd->next != NULL) { // Is there a next node?
+		nd->next->prev = nd->prev;
+	}
+	if (nd->prev != NULL) { // Is there a previous node?
+		nd->prev->next = nd->next;
+	}
+	free(nd); // Deallocate the deleted node
+}
+
+/*
+void printList(void) {
+	Node* temp = head; // Start at head
+	// Loop as long as there are more nodes
+	while (temp != NULL) {
+		printf("%d\n", temp->number);
+		temp = temp->next; // Go on to the next node
+	}
+}
+*/
+
+
+/* run this program using the console pauser or add your own getch, system("pause") or input loop */
+
+
+
+
+
+
+
+int main(int argc, char *argv[]) {
+	return 0;
+}
