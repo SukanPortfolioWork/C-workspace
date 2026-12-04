@@ -1,0 +1,118 @@
+#include <stdio.h>
+#include <stdbool.h>
+#include <string.h>
+#include <stdlib.h>
+
+#define MAX_WORD_SIZE 100
+
+// Module variable whcih holds the concatenated words to print
+static char result[500] = "";   
+
+/** Binary tree implementation code from slides **/
+
+typedef struct {
+    char word[MAX_WORD_SIZE];  // Each node holds one string
+} NodeData;
+
+typedef struct treenode {
+    NodeData data;  // struct inside a struct
+    struct treenode* left;
+    struct treenode* right;
+} TreeNode;
+
+typedef struct {
+    TreeNode* root;
+} BinaryTree;
+
+// Build a binary tree using pre-order traversal. Returns the root of the tree.
+TreeNode* buildTree(FILE* in) {
+    char str[MAX_WORD_SIZE];
+    int cnt = fscanf(in, "%s", str);
+    if (cnt != 1 || strcmp(str, "@") == 0)
+        return NULL;
+    TreeNode* p = (TreeNode*) malloc(sizeof(TreeNode));
+    strcpy(p->data.word, str);  // data not a ptr, use .
+    p->left = buildTree(in);
+    p->right = buildTree(in);
+    return p;
+}
+
+void visit(TreeNode* node) {
+    strcat(result, node->data.word);  // Concatenate this node's word to the result string
+    strcat(result, " ");   // Put a space between words
+}
+
+// Traversals
+void preOrder(TreeNode* node) {
+    if (node != NULL) {
+        visit(node); // Process node
+        preOrder(node->left);
+        preOrder(node->right);
+    }
+}
+
+void inOrder(TreeNode* node) {
+    if (node != NULL) {
+        preOrder(node->left);
+        visit(node); // Process node
+        preOrder(node->right);
+    }
+}
+
+void postOrder(TreeNode* node) {
+    if (node != NULL) {
+        preOrder(node->left);
+        preOrder(node->right);
+        visit(node); // Process node
+    }
+}
+
+// Recursive function to count all the characters in the strings
+// stored in the tree.
+int countCharacters(TreeNode* nd) {
+    if (nd == NULL)
+        return 0;
+        
+    return strlen(nd->data.word) + countCharacters(nd->left)
+                                 + countCharacters(nd->right);
+}
+
+int main(int argc, char** argv) {
+    // Build the tree by reading a specially formatted text file
+    FILE* in = fopen("btree.txt", "r");
+    BinaryTree bt;
+    bt.root= buildTree(in);
+
+    // Traverse the tree, also try inOrder and postOrder here
+    preOrder(bt.root);
+
+    // Print the result string (the visit function does not print)    
+    printf("The result of traversing the tree is:\n%s\n", result);
+    
+    printf("\nThere are %d characters in the tree.\n", countCharacters(bt.root));
+}
+
+
+
+Cat
+Elephant
+Fox
+@
+Hyena
+@
+@
+Bullfrog
+@
+@
+Giraffe
+Aardvark
+@
+@
+Narwhal
+Jaguar
+@
+@
+Kangaroo
+@
+@
+
