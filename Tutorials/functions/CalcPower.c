@@ -1,19 +1,18 @@
 #include <stdio.h>
-#include </workspaces/C-workspace/Library/arthimetics.h>
+#include </workspaces/C-workspace/Library/Powers.h>
 
 int main(void){
 
     double a = 9;
-    double b = -2;
+    double b = 0.5;
     
-    double reslt = (power(a,b));
+    double result = (power(a,b));
     
-    printf("int a : %f \n", a );
+    printf("int a : %.2f \n", a );
 
-    printf("to the power of : %f \n", b );
+    printf("to the power of : %.2f \n", b );
 
-
-    printf("result : %f \n", reslt );
+    printf("result : %.2f \n", result );
 
     return 0;
 }
