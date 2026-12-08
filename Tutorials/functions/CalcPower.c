@@ -3,17 +3,17 @@
 
 int main(void){
 
-    int a = 9;
-    int b = -1;
+    double a = 9;
+    double b = -2;
     
-    int reslt = (power(a,b));
+    double reslt = (power(a,b));
     
-    printf("int a : %d \n", a );
+    printf("int a : %f \n", a );
 
-    printf("to the power of : %d \n", b );
+    printf("to the power of : %f \n", b );
 
 
-    printf("result : %d \n", reslt );
+    printf("result : %f \n", reslt );
 
     return 0;
 }

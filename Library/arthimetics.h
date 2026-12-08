@@ -68,37 +68,67 @@ float triple(float n)
     return n;
 }
 
-int power(int x, int y){
-    
-    if(y!= 0 && y > 0){
-        for(int i = 1; i < y; i++) {
-            x = x * x;
-        }
-        return x;
-    } 
 
-    else if( y == 0 ) {
-        x = x / x;
-        return x;
+double pwrSqrt(double base, double exponent){
+
+    double result = 0;
+  
+      for(double count = 0; count > exponent; count++){
+        
+        result = base/count;
+        base = result;
     }
 
-    else if(y < 0){
-        
-        for(int i = 1; i > y; i++) {
+    return result;
 
-            x = x / x;
+}
+
+
+double power(double base, double exponent){
+    
+    if( exponent!= 0 && exponent > 0){
+        for(int i = 1; i < exponent; i++) {
+            base = base * base;
         }
-        return x;
+        return base;
+    } 
+
+    else if( base == 0 ) {
+        base = base / base;
+        return base;
+    }
+
+    else if(exponent < 0){
+
+        double rootvalue = pwrSqrt(base,exponent);
+        return rootvalue;
         
     }
 
     else{
-        return x+y;
+        return base + exponent;
     }
     
      
 }
 
+
+
+/*
+double sqrt(double base, double exponent){
+    double result = 0;
+    
+    for(int count = 0; count < exponent; count++){
+        
+        base = base/count;
+
+    }
+
+    return result = base;
+
+}
+
+*/
 
 double power2(double n){
     n = n*n;
@@ -109,3 +139,4 @@ double power3(double n){
     n = power2(n) * n   ;
     return n; 
 }
+
