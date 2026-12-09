@@ -4,7 +4,7 @@
 int main(void){
 
     double a = 9;
-    double b = 0.5;
+    double b = 2;
     
     double result = (power(a,b));
     
