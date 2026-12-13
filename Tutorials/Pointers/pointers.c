@@ -1,8 +1,3 @@
-// Variables  type            Address     Value
-// a          (int)           55          5
-// b          (int)           56          10
-// p          (pointer)       57          56
-
 
 int main(void){
 
@@ -27,4 +22,11 @@ int main(void){
     
 
     return 0;
+
+// Variables  type            Address     Value
+// a          (int)           55          5
+// b          (int)           56          10
+// p          (pointer)       57          56
+
+
 }
