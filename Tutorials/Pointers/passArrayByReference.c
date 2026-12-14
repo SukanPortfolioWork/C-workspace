@@ -4,7 +4,7 @@ int main(void)
 {
     int a[]= {1,2,3};
 
-    add_one(a, 3);
+    add_one(a, 3);//array decays to a pointer
 
     for(int i = 0; i<3; i++){
         printf("a: [%d]=%d\n", i, a[i]);  
