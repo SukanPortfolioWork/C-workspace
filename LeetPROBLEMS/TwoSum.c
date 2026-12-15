@@ -11,13 +11,17 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize);
 int main (void){
     
     int *nums; 
-    int numsSize = 2;
-    int target = 6;
+    int numsSize = 4;
+    int target = 9;
     int returnSize = 0;
 
     nums = malloc(  sizeof(int) * numsSize);
-
-    printf("nums = [");
+    nums[0] = 2;
+    nums[1] = 7;
+    nums[2] = 11;
+    nums[3] = 15;   
+    /*
+printf("nums = [");
     for (int i =0; i < numsSize; i++){
     
         nums[i] = i + 1;
@@ -40,6 +44,8 @@ int main (void){
     }
     printf("]\n \n\n");
 
+*/
+    
     //printf("This is the array: %d \n ", nums );
     int *result = twoSum(nums, numsSize, target, &returnSize);
     
@@ -60,7 +66,7 @@ int main (void){
             if( target == nums[i] + nums[j]){
 
                 printf("[%d ,%d]", i , j);
-                printf("  Target = %d\n", target);
+//                printf("  Target = %d\n", target);
             }
 
         }
