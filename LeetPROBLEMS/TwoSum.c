@@ -1,19 +1,19 @@
-
+/**
  * 
  * Note: The returned array must be malloced, assume caller calls free().
  */
 #include <stdio.h>
 #include <stdlib.h>
 
- int* twoSum(int* nums, int numsSize, int target, int* returnSize);
+int* twoSum(int* nums, int numsSize, int target, int* returnSize);
     
 
 int main (void){
     
     int *nums; 
-    int numsSize = 6;
-    int target = 7;
-    int returnSize = 2;
+    int numsSize = 2;
+    int target = 6;
+    int returnSize = 0;
 
     nums = malloc(  sizeof(int) * numsSize);
 
@@ -21,23 +21,31 @@ int main (void){
     for (int i =0; i < numsSize; i++){
     
         nums[i] = i + 1;
-        
         printf("%d", nums[i]);
-
         if (nums[i]!= numsSize){
             printf(" , ");
         }
-        
     }
     printf("]\n \n\n");
 
-    printf("This is the array: %d \n ", nums );
-    twoSum(nums, numsSize, target, returnSize);
+
+    printf("index = [");
+    for (int i =0; i < numsSize; i++){
+        nums[i] = i ;
+        printf("%d", nums[i]);
+
+        if (nums[i]!= numsSize - 1){
+            printf(" , ");
+        }
+    }
+    printf("]\n \n\n");
+
+    //printf("This is the array: %d \n ", nums );
+    int *result = twoSum(nums, numsSize, target, &returnSize);
     
     free(nums);
    
     return 0;
-
 }
 
  int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
@@ -47,25 +55,16 @@ int main (void){
 
     for(int i = 0; i < numsSize; i++){//loop 1 
     
+        for(int j = numsSize; j > 0 ; j-- ){
 
+            if( target == nums[i] + nums[j]){
 
-        for(int j =0; j < numsSize ; j++ ){
-
-
-
-            if(nums[i] = nums[j+1] = target){
-                
-
-
+                printf("[%d ,%d]", i , j);
+                printf("  Target = %d\n", target);
             }
 
-
-
         }
-        
 
-        printf("[%d ,%d ]", i , i+1);
-        
     }
   
 }
@@ -110,3 +109,4 @@ Output: [0,1]
 Explanation:
 
 The sum of nums[0] and nums[1] is 3 + 3 = 6, which equals the target. Therefore, the indices [0, 1] are returned.
+*/
