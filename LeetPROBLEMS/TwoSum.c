@@ -12,56 +12,81 @@ int main (void){
     
     int *nums; 
     int numsSize = 4;
-    int target = 18;
-    int returnSize = 0;
+    int target = 6;
+    int returnSize ;
 
     nums = malloc(  sizeof(int) * numsSize);
-    nums[0] = 2;
-    nums[1] = 7;
-    nums[2] = 11;
-    nums[3] = 15;   
+    nums[0] = 1;
+    nums[1] = 3;
+    nums[2] = 4;
+    nums[3] = 2;   
+
+    printf("nums = [");
+    for (int i =0; i < numsSize; i++){
+    
+        printf("%d", nums[i]);
+        
+        if ( i != numsSize - 1){
+            printf(" , ");
+        }
+    }
+    printf("]\n \n\n");
+   
 
     int *result = twoSum(nums, numsSize, target, &returnSize);
-    
-    free(nums);
-   
-    return 0;
-}
 
+    printf("\nresult = *[");
+
+    for(int i = 0; i < returnSize; i++){
+       
+        printf(" %d ", result[i]);
+
+        if (i != returnSize -1 ){
+            printf(" , ");
+        }
+    }
+    printf("]\n");
+            
+    free(nums);
+    free(result);
+    return 0;
+
+}
 int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
     
     int *result;
-    result = malloc(  sizeof(int) * *returnSize);
+    result = malloc( sizeof(int) * 2);
     int count = 0;
-
 
     for(int i = 0; i < numsSize; i++) {
         
         if (count != 1){
 
-            for(int j = numsSize; j > 0 ; j-- ){
-
-                if( target == nums[i] + nums[j]){
+            for(int j = numsSize -1 ; j > 0 ; j--) {
                 
-                result[i]=i;
-                result[j]=j;
-                printf("[%d ,%d]", i , j);
-                printf("\nresult = [%d ,%d] \n", result[i] , result[j]);
-                count++;
+                if(nums[i] != nums[j]){
+                  if( target == nums[i] + nums[j]){
+                
+//printf("[%d ,%d] \n", i , j);
+
+                  result[0] = i;
+                  result[1] = j;
+
+//printf("\nresult = [%d , %d] \n", result[0] , result[1]);
+                  count++;
+                  *returnSize = 2;
+                  return result;
+                  }
                 }
 //                printf("  Target = %d\n", target);
             }
 
-        
-        
         }
 
     }
-    return result;
-  
+    *returnSize = 0;
+    return NULL;
 }
-
-
 /**
  * You are given an array of integers nums and an integer target, 
  * return indices of the two numbers such that they add up to target.
