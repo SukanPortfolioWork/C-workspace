@@ -12,7 +12,7 @@ int main (void){
     
     int *nums; 
     int numsSize = 4;
-    int target = 9;
+    int target = 18;
     int returnSize = 0;
 
     nums = malloc(  sizeof(int) * numsSize);
@@ -20,33 +20,7 @@ int main (void){
     nums[1] = 7;
     nums[2] = 11;
     nums[3] = 15;   
-    /*
-printf("nums = [");
-    for (int i =0; i < numsSize; i++){
-    
-        nums[i] = i + 1;
-        printf("%d", nums[i]);
-        if (nums[i]!= numsSize){
-            printf(" , ");
-        }
-    }
-    printf("]\n \n\n");
 
-
-    printf("index = [");
-    for (int i =0; i < numsSize; i++){
-        nums[i] = i ;
-        printf("%d", nums[i]);
-
-        if (nums[i]!= numsSize - 1){
-            printf(" , ");
-        }
-    }
-    printf("]\n \n\n");
-
-*/
-    
-    //printf("This is the array: %d \n ", nums );
     int *result = twoSum(nums, numsSize, target, &returnSize);
     
     free(nums);
@@ -54,24 +28,36 @@ printf("nums = [");
     return 0;
 }
 
- int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
     
-    int *numsTest;
-    numsTest = malloc(  sizeof(int) * *returnSize);
+    int *result;
+    result = malloc(  sizeof(int) * *returnSize);
+    int count = 0;
 
-    for(int i = 0; i < numsSize; i++){//loop 1 
-    
-        for(int j = numsSize; j > 0 ; j-- ){
 
-            if( target == nums[i] + nums[j]){
+    for(int i = 0; i < numsSize; i++) {
+        
+        if (count != 1){
 
+            for(int j = numsSize; j > 0 ; j-- ){
+
+                if( target == nums[i] + nums[j]){
+                
+                result[i]=i;
+                result[j]=j;
                 printf("[%d ,%d]", i , j);
+                printf("\nresult = [%d ,%d] \n", result[i] , result[j]);
+                count++;
+                }
 //                printf("  Target = %d\n", target);
             }
 
+        
+        
         }
 
     }
+    return result;
   
 }
 
@@ -116,3 +102,32 @@ Explanation:
 
 The sum of nums[0] and nums[1] is 3 + 3 = 6, which equals the target. Therefore, the indices [0, 1] are returned.
 */
+
+
+/*
+printf("nums = [");
+    for (int i =0; i < numsSize; i++){
+    
+        nums[i] = i + 1;
+        printf("%d", nums[i]);
+        if (nums[i]!= numsSize){
+            printf(" , ");
+        }
+    }
+    printf("]\n \n\n");
+
+
+    printf("index = [");
+    for (int i =0; i < numsSize; i++){
+        nums[i] = i ;
+        printf("%d", nums[i]);
+
+        if (nums[i]!= numsSize - 1){
+            printf(" , ");
+        }
+    }
+    printf("]\n \n\n");
+
+*/
+    
+    //printf("This is the array: %d \n ", nums );
