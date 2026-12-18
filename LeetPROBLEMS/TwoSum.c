@@ -12,7 +12,7 @@ int main (void){
     
     int *nums; 
     int numsSize = 4;
-    int target = 6;
+    int target = 5;
     int returnSize ;
 
     nums = malloc(  sizeof(int) * numsSize);
